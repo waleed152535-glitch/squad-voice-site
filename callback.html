@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok connected – Squad Voice</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Squad Voice</a>
+  <nav><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+</header>
+
+<main>
+  <h1 id="title">Connecting TikTok…</h1>
+  <div class="status">
+    <p id="msg">Please wait.</p>
+    <p id="codebox" hidden>Authorization code (copy it back to Squad Voice): <code id="code"></code></p>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Penta Squad (Pvt) Ltd · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script>
+{
+  const p = new URLSearchParams(location.search);
+  const title = document.getElementById('title');
+  const msg = document.getElementById('msg');
+  const err = p.get('error');
+  const code = p.get('code');
+  if (err) {
+    title.textContent = 'TikTok was not connected';
+    msg.textContent = 'TikTok returned: ' + (p.get('error_description') || err) + '. You can close this page and try again.';
+  } else if (code) {
+    title.textContent = 'TikTok connected';
+    msg.textContent = 'Your TikTok account was authorised for Squad Voice.';
+    document.getElementById('code').textContent = code;
+    document.getElementById('codebox').hidden = false;
+  } else {
+    title.textContent = 'TikTok login return page';
+    msg.textContent = 'This page receives the result after you sign in with TikTok.';
+  }
+}
+</script>
+</body>
+</html>
