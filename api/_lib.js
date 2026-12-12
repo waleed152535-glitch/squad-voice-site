@@ -2,12 +2,17 @@
 // Files starting with "_" are not exposed as routes by Vercel.
 import crypto from 'node:crypto';
 
-export const CLIENT_KEY = process.env.TIKTOK_CLIENT_KEY || 'aw6ghvop7v9xffyb';
 export const REDIRECT_URI = process.env.TIKTOK_REDIRECT_URI || 'https://squad-voice-site.vercel.app/callback';
 export const SCOPES = 'user.info.basic,video.upload,video.publish';
 const API = 'https://open.tiktokapis.com';
 const SESSION_COOKIE = 'sv_tt';
 const STATE_COOKIE = 'sv_tt_state';
+
+export function clientKey() {
+  const k = process.env.TIKTOK_CLIENT_KEY;
+  if (!k) throw new HttpError(500, 'server_not_configured', 'TIKTOK_CLIENT_KEY is not set in Vercel.');
+  return k;
+}
 
 export function clientSecret() {
   const s = process.env.TIKTOK_CLIENT_SECRET;
@@ -81,7 +86,7 @@ async function tokenRequest(params) {
   const r = await fetch(`${API}/v2/oauth/token/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Cache-Control': 'no-cache' },
-    body: new URLSearchParams({ client_key: CLIENT_KEY, client_secret: clientSecret(), ...params }),
+    body: new URLSearchParams({ client_key: clientKey(), client_secret: clientSecret(), ...params }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.error || !j.access_token) {
@@ -96,7 +101,7 @@ export async function revoke(token) {
   await fetch(`${API}/v2/oauth/revoke/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ client_key: CLIENT_KEY, client_secret: clientSecret(), token }),
+    body: new URLSearchParams({ client_key: clientKey(), client_secret: clientSecret(), token }),
   }).catch(() => {});
 }
 

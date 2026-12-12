@@ -7,7 +7,7 @@ Static pages (`/`, `/terms`, `/privacy`, `/callback`) plus the TikTok posting pa
 | Name | Required | Value |
 |---|---|---|
 | `TIKTOK_CLIENT_SECRET` | yes | Client secret from the TikTok developer portal. Never commit it. |
-| `TIKTOK_CLIENT_KEY` | no | Defaults to `aw6ghvop7v9xffyb`. Set it to the Sandbox client key when testing in Sandbox, if that key differs. |
+| `TIKTOK_CLIENT_KEY` | yes | Client key from the TikTok developer portal (Sandbox key while testing in Sandbox). |
 | `TIKTOK_REDIRECT_URI` | no | Defaults to `https://squad-voice-site.vercel.app/callback`. |
 | `SESSION_SECRET` | no | Long random string used to encrypt the login cookie. Defaults to a key derived from the client secret. |
 
