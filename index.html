@@ -3,47 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squad Voice by Penta Squad</title>
-<meta name="description" content="Squad Voice is Penta Squad's content dashboard for preparing, approving and publishing our own brand videos to social media.">
+<title>Squad Voice – Content studio by Penta Squad</title>
+<meta name="description" content="Squad Voice is Penta Squad's content studio for creating, approving and publishing brand videos to TikTok, Facebook, Instagram and YouTube.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/">Squad Voice</a>
-  <nav><a href="/post">Post to TikTok</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  <a class="brand" href="/"><img src="/logo.png" alt="Squad Voice logo">Squad Voice</a>
+  <nav><a href="/#features">Features</a><a href="/#how">How it works</a><a href="/about">About</a><a href="/contact">Contact</a><a class="cta" href="/post">Connect TikTok</a></nav>
 </header>
 
-<main>
-  <section class="hero">
-    <p class="kicker">By Penta Squad Group of Companies</p>
-    <h1>One dashboard for our brand's social content</h1>
-    <p class="lead">Squad Voice is Penta Squad's internal content tool. Our team prepares short videos and posts, reviews them, and publishes approved content to our own social media accounts, including TikTok, Facebook, Instagram and YouTube.</p>
-  </section>
-
-  <section class="grid">
-    <div class="card">
-      <h2>Prepare</h2>
-      <p>Our team creates videos, captions and hashtags for our brands in one place.</p>
+<main class="wide">
+  <section class="hero2">
+    <div>
+      <p class="kicker">By Penta Squad Group of Companies</p>
+      <h1>Create, approve and publish brand videos from one studio</h1>
+      <p class="lead">Squad Voice is the content studio behind Penta Squad's social media. Our team plans short videos and posts, a person reviews every one, and approved content goes live on our own TikTok, Facebook, Instagram and YouTube accounts.</p>
+      <div class="ctas"><a class="btn" href="#how">See how it works</a><a class="btn line" href="/contact">Contact us</a></div>
     </div>
-    <div class="card">
-      <h2>Approve</h2>
-      <p>Every post is previewed and approved by a person before it is published.</p>
-    </div>
-    <div class="card">
-      <h2>Publish</h2>
-      <p>Approved content is posted to the accounts we own, using each platform's official API.</p>
+    <div class="art">
+      <img src="/logo.png" alt="Zavian, the Squad Voice AI presenter">
+      <b>Meet Zavian</b>
+      <span>Our openly-AI presenter who explains AI and tech in short videos.</span>
     </div>
   </section>
 
-  <section class="note">
-    <h2>How Squad Voice uses TikTok</h2>
-    <p>An account owner signs in with TikTok (Login Kit) to connect their own account. Squad Voice then shows the account's name and avatar, lets the owner preview each video and caption, choose who can view it and which interactions are allowed, and confirm before anything is posted (Content Posting API). We only post to accounts whose owners have connected them, and owners can disconnect at any time.</p>
-    <p>Some of our content features AI-generated characters. Such content is always labelled as AI-generated on every platform.</p>
+  <section class="block" id="features">
+    <h2>Everything our content team needs</h2>
+    <p class="sub2">Squad Voice replaces scattered drafts, spreadsheets and app-switching with one simple workflow.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">1</div><h3>Plan and create</h3><p>Prepare videos, captions, titles and hashtags for each of our brand profiles in one place.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Human approval</h3><p>Nothing is published automatically. Every post is previewed, edited if needed and approved by a team member.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Publish everywhere</h3><p>Approved posts go to TikTok, Facebook, Instagram and YouTube through each platform's official API.</p></div>
+      <div class="card"><div class="ic">4</div><h3>Clear AI labels</h3><p>Content that features AI-generated characters is labelled as AI-generated on every platform.</p></div>
+      <div class="card"><div class="ic">5</div><h3>Account owner control</h3><p>Owners connect their own accounts with the official sign-in and can disconnect at any time.</p></div>
+      <div class="card"><div class="ic">6</div><h3>One overview</h3><p>See every profile, its connected channels and the status of each post on a single dashboard.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2>How it works</h2>
+    <p class="sub2">Four steps, from idea to published post.</p>
+    <div class="steps4">
+      <div class="card"><h3>Connect accounts</h3><p>The account owner signs in with TikTok, Facebook or Google to connect the account they own.</p></div>
+      <div class="card"><h3>Prepare the post</h3><p>Our team uploads the video and writes the caption, title and hashtags.</p></div>
+      <div class="card"><h3>Review and approve</h3><p>A team member previews the post, sets privacy and interaction options, and approves it.</p></div>
+      <div class="card"><h3>Publish and track</h3><p>Squad Voice publishes to the selected accounts and shows the result for each platform.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="tiktok">
+    <div class="split">
+      <div>
+        <h2 style="margin-top:0">How Squad Voice uses TikTok</h2>
+        <p class="sub2">We use TikTok's official Login Kit and Content Posting API, only for accounts whose owners connect them.</p>
+        <ul class="check">
+          <li>The owner signs in with TikTok to connect their own account (Login Kit, user.info.basic).</li>
+          <li>We show the connected account's name and avatar so the owner knows where the post will go.</li>
+          <li>The owner previews the video and caption, chooses who can view it and which interactions are allowed.</li>
+          <li>Nothing is posted until the owner confirms (Content Posting API, video.upload and video.publish).</li>
+          <li>Owners can disconnect at any time, and we then delete the account's tokens.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="margin-top:0">Platforms</h2>
+        <p class="sub2">The channels Squad Voice publishes to today.</p>
+        <div class="chips"><span class="chip">TikTok</span><span class="chip">Facebook Pages</span><span class="chip">Instagram</span><span class="chip">YouTube</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Who uses Squad Voice?</summary><p>Squad Voice is used by Penta Squad's own content team to manage the social media accounts of our brands and presenters. It is not a public sign-up service.</p></details>
+    <details><summary>Does Squad Voice post without permission?</summary><p>No. Every post is reviewed and approved by a person, and we only post to accounts whose owners have connected them.</p></details>
+    <details><summary>Is AI-generated content labelled?</summary><p>Yes. Content featuring AI-generated characters, such as our presenter Zavian, is always labelled as AI-generated.</p></details>
+    <details><summary>How do I disconnect my TikTok account?</summary><p>Use the Disconnect option in Squad Voice, or remove access in TikTok under Settings and privacy, then Security, then Apps and services. See our <a href="/privacy">Privacy Policy</a>.</p></details>
+    <details><summary>How can I contact the team?</summary><p>Visit our <a href="/contact">contact page</a> or email <a href="mailto:thezavian26@gmail.com">thezavian26@gmail.com</a>.</p></details>
+  </section>
+
+  <section class="band">
+    <h2>Questions about Squad Voice?</h2>
+    <p class="sub2" style="margin:0 auto 18px">We are happy to explain how we create and publish our content.</p>
+    <a class="btn" href="/contact">Get in touch</a>
   </section>
 </main>
-
 <footer>
-  <p>© 2026 Penta Squad (Pvt) Ltd · <a href="https://pentasquadgroup.com">pentasquadgroup.com</a> · <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a></p>
+  <div class="foot2">
+    <div><b>Squad Voice</b><span>Penta Squad's content studio for preparing, approving and publishing our brand videos.</span></div>
+    <div><b>Product</b><a href="/#features">Features</a><a href="/#how">How it works</a><a href="/#tiktok">TikTok integration</a><a href="/post">Connect TikTok</a></div>
+    <div><b>Company</b><a href="/about">About</a><a href="/contact">Contact</a><a href="https://pentasquadgroup.com">pentasquadgroup.com</a></div>
+    <div><b>Legal</b><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a></div>
+    <p class="copy">© 2026 Penta Squad (Pvt) Ltd. All rights reserved.</p>
+  </div>
 </footer>
 </body>
 </html>
