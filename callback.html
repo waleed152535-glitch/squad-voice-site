@@ -37,6 +37,11 @@
 <script>
 (async () => {
   const p = new URLSearchParams(location.search);
+  // Logins started from the Squad Voice Portal carry a state beginning with "pv." — hand them to the portal.
+  if ((p.get('state') || '').startsWith('pv.')) {
+    location.replace('https://squad-voice-portal.vercel.app/api/callback/tiktok' + location.search);
+    return;
+  }
   const title = document.getElementById('title');
   const msg = document.getElementById('msg');
   const again = document.getElementById('again');
